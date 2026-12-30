@@ -1,7 +1,9 @@
 import {
+  aTimeout,
   assert,
   fixture,
   nextFrame,
+  oneEvent,
   waitUntil,
 } from '@open-wc/testing';
 import { MediaStateReceiverAttributes } from '../../src/js/constants.js';
@@ -269,7 +271,7 @@ describe('<media-controller>', () => {
         ></video>
       </media-controller>
     `);
-    await nextFrame();
+    await aTimeout(0);
 
     // On creation with nohotkeys, should call removeEventListener for keydown
     const removedKeydown = removeEventListenerSpy.calledWith('keydown');
@@ -280,7 +282,7 @@ describe('<media-controller>', () => {
 
     // Remove nohotkeys attribute (should enable hotkeys)
     mediaController.removeAttribute('nohotkeys');
-    await nextFrame();
+    await aTimeout(0);
     const addedKeydown = addEventListenerSpy.calledWith('keydown');
     assert.isTrue(
       addedKeydown,
@@ -289,7 +291,7 @@ describe('<media-controller>', () => {
 
     // Add nohotkeys attribute again (should disable hotkeys)
     mediaController.setAttribute('nohotkeys', '');
-    await nextFrame();
+    await aTimeout(0);
     const removedKeydownCalls = removeEventListenerSpy
       .getCalls()
       .filter((call) => call.args[0] === 'keydown').length;
@@ -326,14 +328,20 @@ describe('receiving state / dispatching (bubbling) events', function () {
     video = mediaController.querySelector('video') as HTMLVideoElement;
     div = mediaController.querySelector('div') as HTMLDivElement;
 
+    // The media is fetched over the network, so wait for metadata before tests
+    // rely on state derived from it (duration, stream type, seeking).
+    if (video.readyState < HTMLMediaElement.HAVE_METADATA) {
+      await oneEvent(video, 'loadedmetadata');
+    }
   });
 
   it('receives state as attributes from the media', async () => {
     assert(mediaController.hasAttribute(MediaUIAttributes.MEDIA_PAUSED));
     assert(mediaController.hasAttribute(MediaUIAttributes.MEDIA_MUTED));
-    assert.equal(
-      mediaController.getAttribute(MediaUIAttributes.MEDIA_CURRENT_TIME),
-      '0',
+    // Some browsers (e.g. WebKit) report the first frame's timestamp (e.g. 0.033) instead of 0.
+    assert.isBelow(
+      Number(mediaController.getAttribute(MediaUIAttributes.MEDIA_CURRENT_TIME)),
+      0.1,
       MediaUIAttributes.MEDIA_CURRENT_TIME
     );
     assert.equal(
@@ -365,7 +373,9 @@ describe('receiving state / dispatching (bubbling) events', function () {
       new Event(MediaUIEvents.MEDIA_PLAY_REQUEST, { bubbles: true })
     );
 
-    await waitUntil(() => !video.paused, 'video.paused is false');
+    await waitUntil(() => !video.paused, 'video.paused is false', {
+      timeout: 29000,
+    });
     await waitUntil(() =>
       !mediaController.hasAttribute(MediaUIAttributes.MEDIA_PAUSED),
       'has no mediapaused'
@@ -440,6 +450,51 @@ describe('receiving state / dispatching (bubbling) events', function () {
       { timeout: 29000 }
     );
     assert(true, 'mediacurrenttime is 2');
+  });
+
+  it('updates mediacurrenttime when a seek starts, before it completes', async () => {
+    // Registered after the media store's listener, so the store has handled `seeking` by now.
+    const seeking = oneEvent(video, 'seeking');
+    video.currentTime = 5;
+    await seeking;
+
+    assert.equal(
+      mediaController.getAttribute(MediaUIAttributes.MEDIA_CURRENT_TIME),
+      '5'
+    );
+  });
+
+  it('hides the poster when seeking while paused', async () => {
+    const poster = document.createElement('img');
+    poster.slot = 'poster';
+    mediaController.append(poster);
+    const posterSlot = mediaController.shadowRoot.querySelector(
+      'slot[name=poster]'
+    ) as HTMLSlotElement;
+
+    assert.notEqual(getComputedStyle(posterSlot).display, 'none');
+
+    div.dispatchEvent(
+      new CustomEvent(MediaUIEvents.MEDIA_SEEK_REQUEST, {
+        detail: 2,
+        bubbles: true,
+      })
+    );
+
+    await waitUntil(
+      () => getComputedStyle(posterSlot).display === 'none',
+      'poster was not hidden after seeking',
+      { timeout: 29000 }
+    );
+    assert.isTrue(video.paused, 'video is still paused');
+    assert.isTrue(
+      mediaController.hasAttribute(MediaUIAttributes.MEDIA_HAS_SEEKED),
+      'mediahasseeked is set by a seek'
+    );
+    assert.isFalse(
+      mediaController.hasAttribute(MediaUIAttributes.MEDIA_HAS_PLAYED),
+      'mediahasplayed is not set by a seek'
+    );
   });
 
   (isSafari ? it.skip : it)('can change volume', async () => {

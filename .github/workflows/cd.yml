@@ -44,7 +44,6 @@ jobs:
       id-token: write
     if: github.event_name == 'workflow_dispatch'
     env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       CONVENTIONAL_GITHUB_RELEASER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
@@ -64,7 +63,7 @@ jobs:
       # Caching logic adapted from https://github.com/microsoft/playwright/issues/7249#issuecomment-1385567519
       - name: Store Playwright's Version
         run: |
-          PLAYWRIGHT_VERSION=$(npm view @web/test-runner-playwright dependencies.playwright)
+          PLAYWRIGHT_VERSION=$(node -p "require('playwright/package.json').version")
           echo "Playwright's Version: $PLAYWRIGHT_VERSION"
           echo "PLAYWRIGHT_VERSION=$PLAYWRIGHT_VERSION" >> $GITHUB_ENV
 
@@ -93,19 +92,21 @@ jobs:
         run: echo ${{ steps.npm-version.outputs.current-version}}
 
   canary:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == 'muxinc/media-chrome'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       id-token: write
-
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24

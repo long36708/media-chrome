@@ -1,3 +1,67 @@
+## [4.19.5](https://github.com/muxinc/media-chrome/compare/v4.19.4...v4.19.5) (2026-11-12)
+
+
+### Bug Fixes
+
+* **a11y:** use aria-pressed on captions and loop buttons ([#1337](https://github.com/muxinc/media-chrome/issues/1337)) ([5e0f39e](https://github.com/muxinc/media-chrome/commit/5e0f39e54894f9509b433b46d0fef831148856eb)), closes [#1334](https://github.com/muxinc/media-chrome/issues/1334) [#1197](https://github.com/muxinc/media-chrome/issues/1197) [#1202](https://github.com/muxinc/media-chrome/issues/1202) [#1258](https://github.com/muxinc/media-chrome/issues/1258)
+* format time phrases of 24 hours or more ([#1329](https://github.com/muxinc/media-chrome/issues/1329)) ([04eaf1d](https://github.com/muxinc/media-chrome/commit/04eaf1d5a8a8ae6b3e7017784e144548feaee728)), closes [#1328](https://github.com/muxinc/media-chrome/issues/1328)
+* format time phrases under 1 second as 0 seconds ([#1340](https://github.com/muxinc/media-chrome/issues/1340)) ([cd80c51](https://github.com/muxinc/media-chrome/commit/cd80c5197341186ed027a47deac4509297439b04)), closes [#1339](https://github.com/muxinc/media-chrome/issues/1339) [#1300](https://github.com/muxinc/media-chrome/issues/1300)
+* hide poster on seek with mediaHasSeeked, fix flaky webkit tests ([#1330](https://github.com/muxinc/media-chrome/issues/1330)) ([cc8bad3](https://github.com/muxinc/media-chrome/commit/cc8bad30032a6d9a217145a1a01029772f31608b)), closes [muxinc/media-chrome#1322](https://github.com/muxinc/media-chrome/issues/1322) [#1322](https://github.com/muxinc/media-chrome/issues/1322)
+* ignore hotkeys pressed with the ctrl modifier ([#1333](https://github.com/muxinc/media-chrome/issues/1333)) ([cd58a99](https://github.com/muxinc/media-chrome/commit/cd58a995c2b22d0a6aa22b75d0392dd89eb50d89)), closes [#1332](https://github.com/muxinc/media-chrome/issues/1332)
+* keep kind and language when serializing unlabeled text tracks ([#1336](https://github.com/muxinc/media-chrome/issues/1336)) ([6164c72](https://github.com/muxinc/media-chrome/commit/6164c72fd7053802770cfcdbc9d20d6555e07e23)), closes [#1335](https://github.com/muxinc/media-chrome/issues/1335)
+* show a name for unlabeled tracks in captions and audio menus ([#1343](https://github.com/muxinc/media-chrome/issues/1343)) ([002d657](https://github.com/muxinc/media-chrome/commit/002d6579784641b729dc110cac6019d8559f6c30)), closes [#1336](https://github.com/muxinc/media-chrome/issues/1336) [#1336](https://github.com/muxinc/media-chrome/issues/1336) [#1336](https://github.com/muxinc/media-chrome/issues/1336)
+
+
+
+## [4.19.4](https://github.com/muxinc/media-chrome/compare/v4.19.3...v4.19.4) (2026-10-23)
+
+
+### Bug Fixes
+
+* don't list disabled hotkeys in the keyboard shortcuts dialog ([#1312](https://github.com/muxinc/media-chrome/issues/1312)) ([9c819e1](https://github.com/muxinc/media-chrome/commit/9c819e10dde67d810e5f00ff12f377573d4323bc)), closes [#1305](https://github.com/muxinc/media-chrome/issues/1305)
+* **error-dialog:** render error attribute values as text ([#1331](https://github.com/muxinc/media-chrome/issues/1331)) ([d862932](https://github.com/muxinc/media-chrome/commit/d8629324c3032363e23aef35235b1ec013fe1693))
+* hide poster on seek for ON_DEMAND streams ([#1322](https://github.com/muxinc/media-chrome/issues/1322)) ([2e7c52e](https://github.com/muxinc/media-chrome/commit/2e7c52eaa19ae02d9d76a7b72dc594062edb8cf4))
+* **i18n:** accept partial dictionaries in addTranslation ([#1321](https://github.com/muxinc/media-chrome/issues/1321)) ([0ddb749](https://github.com/muxinc/media-chrome/commit/0ddb7494ee550755e0ca2734979a49794d8cfcda)), closes [#1314](https://github.com/muxinc/media-chrome/issues/1314)
+
+
+### Performance Improvements
+
+* **tooltip:** avoid recalculating tooltip on every attribute change ([#1325](https://github.com/muxinc/media-chrome/issues/1325)) ([df4ce9a](https://github.com/muxinc/media-chrome/commit/df4ce9aafe0e9d2d39b5b82bc571b187d0b0a6ee))
+
+
+
+## [4.19.3](https://github.com/muxinc/media-chrome/compare/v4.19.2...v4.19.3) (2026-09-28)
+
+
+### Bug Fixes
+
+* (docs) correct broken link to defaultstreamtype on stream-type page ([#1298](https://github.com/muxinc/media-chrome/issues/1298)) ([d8e337f](https://github.com/muxinc/media-chrome/commit/d8e337f78821c0bd26142e05d2bde42c9d1147b6)), closes [#1297](https://github.com/muxinc/media-chrome/issues/1297)
+* return '0 seconds' for zero input in formatAsTimePhrase ([#1300](https://github.com/muxinc/media-chrome/issues/1300)) ([c624760](https://github.com/muxinc/media-chrome/commit/c62476041348882699b6925c429dc89774394887)), closes [#1299](https://github.com/muxinc/media-chrome/issues/1299)
+* snap media-time-range when seeking back less than 3% of duration ([#1315](https://github.com/muxinc/media-chrome/issues/1315)) ([803787e](https://github.com/muxinc/media-chrome/commit/803787e819177c33f80a7b354f35e532b2215aca)), closes [#1306](https://github.com/muxinc/media-chrome/issues/1306) [#1307](https://github.com/muxinc/media-chrome/issues/1307)
+* updates mediacurrenttime when a seek starts, before it completes ([#1316](https://github.com/muxinc/media-chrome/issues/1316)) ([7e8a08f](https://github.com/muxinc/media-chrome/commit/7e8a08fedf921f8c93bb17bc22f8bfff40038800))
+
+
+
+## [4.19.2](https://github.com/muxinc/media-chrome/compare/v4.19.1...v4.19.2) (2026-06-10)
+
+
+### Bug Fixes
+
+* treat only remote.state === "connected" as casting ([#1296](https://github.com/muxinc/media-chrome/issues/1296)) ([155e46d](https://github.com/muxinc/media-chrome/commit/155e46d57adae3503885456398aa69228ca46bcf))
+
+
+
+## [4.19.1](https://github.com/muxinc/media-chrome/compare/v4.19.0...v4.19.1) (2026-06-01)
+
+
+### Bug Fixes
+
+* add inline-flex alignment to slot[name=icon] for proper SVG centering in buttons ([#1295](https://github.com/muxinc/media-chrome/issues/1295)) ([7e0869a](https://github.com/muxinc/media-chrome/commit/7e0869af0fdfbaf1d890c7ce472fd61fe431320d)), closes [#1294](https://github.com/muxinc/media-chrome/issues/1294)
+* input range margin on focus ([#1288](https://github.com/muxinc/media-chrome/issues/1288)) ([65d4394](https://github.com/muxinc/media-chrome/commit/65d4394aa5ae0a4f8aa9825145df682683eefcce)), closes [#1254](https://github.com/muxinc/media-chrome/issues/1254)
+* round playback rate display to avoid Safari float drift ([#1292](https://github.com/muxinc/media-chrome/issues/1292)) ([49785ef](https://github.com/muxinc/media-chrome/commit/49785efd1db0fa81c59c7cd1961a6500fa7d4752)), closes [muxinc/elements#1333](https://github.com/muxinc/elements/issues/1333)
+
+
+
 # [4.19.0](https://github.com/muxinc/media-chrome/compare/v4.18.3...v4.19.0) (2026-04-13)
 
 
